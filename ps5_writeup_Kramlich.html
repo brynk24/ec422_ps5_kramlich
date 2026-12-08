@@ -2213,21 +2213,28 @@ vertical-align: -.125em;
    
   <ul>
   <li><a href="#penalized-regression" id="toc-penalized-regression" class="nav-link active" data-scroll-target="#penalized-regression">Penalized Regression</a></li>
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">2.3</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">2.2</a></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">2.3</a></li>
   <li><a href="#a" id="toc-a" class="nav-link" data-scroll-target="#a">2.4a</a></li>
+  <li><a href="#b" id="toc-b" class="nav-link" data-scroll-target="#b">2.4b</a></li>
   <li><a href="#c" id="toc-c" class="nav-link" data-scroll-target="#c">2.4c</a></li>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">2.5</a>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">2.5</a>
   <ul class="collapse">
   <li><a href="#peak-electricity-demand" id="toc-peak-electricity-demand" class="nav-link" data-scroll-target="#peak-electricity-demand">Peak Electricity Demand</a></li>
   </ul></li>
-  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">3.2</a></li>
+  <li><a href="#b-1" id="toc-b-1" class="nav-link" data-scroll-target="#b-1">3.1b</a></li>
+  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">3.2</a></li>
   <li><a href="#a-1" id="toc-a-1" class="nav-link" data-scroll-target="#a-1">3.3a</a></li>
-  <li><a href="#b" id="toc-b" class="nav-link" data-scroll-target="#b">3.3b</a></li>
-  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">3.4</a>
+  <li><a href="#b-2" id="toc-b-2" class="nav-link" data-scroll-target="#b-2">3.3b</a></li>
+  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">3.4</a>
   <ul class="collapse">
   <li><a href="#forecasting-recessions" id="toc-forecasting-recessions" class="nav-link" data-scroll-target="#forecasting-recessions">Forecasting Recessions</a></li>
   </ul></li>
-  <li><a href="#a-2" id="toc-a-2" class="nav-link" data-scroll-target="#a-2">4.3a</a>
+  <li><a href="#a-2" id="toc-a-2" class="nav-link" data-scroll-target="#a-2">4.3a</a></li>
+  <li><a href="#b-3" id="toc-b-3" class="nav-link" data-scroll-target="#b-3">4.3b</a></li>
+  <li><a href="#a-3" id="toc-a-3" class="nav-link" data-scroll-target="#a-3">4.4a</a></li>
+  <li><a href="#b-4" id="toc-b-4" class="nav-link" data-scroll-target="#b-4">4.4b</a></li>
+  <li><a href="#c-1" id="toc-c-1" class="nav-link" data-scroll-target="#c-1">4.4c</a>
   <ul class="collapse">
   <li><a href="#reflection" id="toc-reflection" class="nav-link" data-scroll-target="#reflection">Reflection</a></li>
   </ul></li>
@@ -2267,7 +2274,7 @@ vertical-align: -.125em;
 </header>
 
 
-<p>*GitHub repo:** <a href="https://github.com/brynk24/ec422_ps5_kramlich" class="uri">https://github.com/brynk24/ec422_ps5_kramlich</a></p>
+<p><strong>GitHub repo:</strong> <a href="https://github.com/brynk24/ec422_ps5_kramlich" class="uri">https://github.com/brynk24/ec422_ps5_kramlich</a></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fpp3)</span>
@@ -2347,7 +2354,10 @@ vertical-align: -.125em;
 0.01263848 0.28683168 </code></pre>
 </div>
 </div>
-<p>#2.2 The optimal lambda is 0.01264 for lasso and 0.28683 for ridge. When lambda is very large, validation RMSE increases because strong regularization shrinks coefficients toward zero, causing underfitting. When lambda is very small, RMSE also increases because weak regularization allows the model to overfit the training data. Both methods achieve their lowest validation RMSE at intermediate lambda values, with lasso performing slightly better than ridge.</p>
+</section>
+<section id="section" class="level1">
+<h1>2.2</h1>
+<p>The optimal lambda is 0.01264 for lasso and 0.28683 for ridge. When lambda is very large, validation RMSE increases because strong regularization shrinks coefficients toward zero, causing underfitting. When lambda is very small, RMSE also increases because weak regularization allows the model to overfit the training data. Both methods achieve their lowest validation RMSE at intermediate lambda values, with lasso performing slightly better than ridge.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Part 2.3</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>first <span class="ot">&lt;-</span> fm_u<span class="sc">$</span>date <span class="sc">&lt;</span> <span class="fu">as.Date</span>(<span class="st">&quot;1989-12-01&quot;</span>)</span>
@@ -2388,7 +2398,7 @@ vertical-align: -.125em;
 </div>
 </div>
 </section>
-<section id="section" class="level1">
+<section id="section-1" class="level1">
 <h1>2.3</h1>
 <p>The lasso regression retains 19 of the 121 predictors. The five variables with the largest absolute coefficients are USTPU, NDMANEMP, IPMAT, HOUSTW, and CUSR0000SAS. The first four have negative coefficients, which generally makes economic sense because stronger employment, production, and housing activity are associated with lower unemployment. The apparel price index has a positive coefficient, which is less straightforward to interpret. UNRATE itself is not among the 19 selected predictors.</p>
 <div class="cell">
@@ -2439,7 +2449,10 @@ DM = 3.8003, Forecast horizon = 1, Loss function power = 2, p-value =
 alternative hypothesis: two.sided</code></pre>
 </div>
 </div>
-<p>#2.4b The Diebold-Mariano test produces a p-value of 0.0001697, which is statistically significant at the 1% level. Therefore, we reject the null hypothesis of equal forecast accuracy. Since lasso has a lower RMSE than AR(1), we conclude that lasso provides significantly more accurate forecasts.</p>
+</section>
+<section id="b" class="level1">
+<h1>2.4b</h1>
+<p>The Diebold-Mariano test produces a p-value of 0.0001697, which is statistically significant at the 1% level. Therefore, we reject the null hypothesis of equal forecast accuracy. Since lasso has a lower RMSE than AR(1), we conclude that lasso provides significantly more accurate forecasts.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Part 2.4c</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">tibble</span>(<span class="at">date =</span> fm_u<span class="sc">$</span>date[origins], <span class="at">n_kept =</span> n_kept),</span>
@@ -2510,7 +2523,7 @@ alternative hypothesis: two.sided</code></pre>
 </div>
 </div>
 </section>
-<section id="section-1" class="level1">
+<section id="section-2" class="level1">
 <h1>2.5</h1>
 <p>For housing starts, lasso performs best with an RMSE of 0.0761, followed closely by AR1 at 0.0765, while ridge performs worse at 0.102. Housing starts are a sparse forecasting problem because the current month’s housing starts are a particularly strong predictor of next month’s value. Ridge shrinks the coefficients of all predictors, including this important variable, which reduces forecast accuracy. In contrast, lasso can eliminate less useful predictors while retaining the strongest ones, and AR1 relies directly on the previous month’s value. This explains why ridge performs much worse for housing starts than it did for unemployment.</p>
 <section id="peak-electricity-demand" class="level2">
@@ -2547,7 +2560,11 @@ alternative hypothesis: two.sided</code></pre>
 </div>
 </div>
 </div>
-<p>#3.1b The scatter plot shows a U-shaped relationship between temperature and peak electricity demand. Electricity demand is lowest at moderate temperatures and increases during both cold and hot weather. This is because people use more electricity for heating when it is cold and air conditioning when it is hot.</p>
+</section>
+</section>
+<section id="b-1" class="level1">
+<h1>3.1b</h1>
+<p>The scatter plot shows a U-shaped relationship between temperature and peak electricity demand. Electricity demand is lowest at moderate temperatures and increases during both cold and hot weather. This is because people use more electricity for heating when it is cold and air conditioning when it is hot.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Part 3.2</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>features <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Day&quot;</span>, <span class="st">&quot;Holiday&quot;</span>, <span class="st">&quot;Temp&quot;</span>, <span class="st">&quot;Lag1&quot;</span>, <span class="st">&quot;Lag7&quot;</span>)</span>
@@ -2588,8 +2605,7 @@ alternative hypothesis: two.sided</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>best <span class="ot">&lt;-</span> xgb_grid[<span class="dv">1</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-</section>
-<section id="section-2" class="level1">
+<section id="section-3" class="level1">
 <h1>3.2</h1>
 <p>The code tests 12 combinations of tuning parameters. The best combination is a tree depth of 2, a learning rate of 0.3, and 100 trees, producing the lowest validation RMSE of 0.315. Deeper trees generally perform worse than shallow trees. Trees with a depth of 2 achieve the lowest RMSE, while depths of 4 and 6 produce higher errors. This suggests that deeper trees may overfit the training data, reducing forecasting accuracy on the validation sample.</p>
 <div class="cell">
@@ -2660,7 +2676,7 @@ alternative hypothesis: two.sided</code></pre>
 </div>
 </div>
 </section>
-<section id="b" class="level1">
+<section id="b-2" class="level1">
 <h1>3.3b</h1>
 <p>The random forest and boosting models underestimated peak electricity demand on all five days, while quadratic regression produced forecasts closer to or above actual demand. This is because tree-based models generally struggle to extrapolate beyond the values observed in training, while quadratic regression can predict higher demand at extreme temperatures. This matters to grid operators because underestimating peak demand could result in insufficient electricity generation and potential blackouts.</p>
 <div class="cell">
@@ -2693,7 +2709,7 @@ alternative hypothesis: two.sided</code></pre>
 </div>
 </div>
 </section>
-<section id="section-3" class="level1">
+<section id="section-4" class="level1">
 <h1>3.4</h1>
 <p>Adding yesterday’s temperature reduced the RMSE of quadratic regression from 0.337 to 0.272 (19.3%) and boosting from 0.318 to 0.300 (5.7%). Quadratic regression is now the best overall model. This shows that improving the predictors can be more important than using a more complex model, since the simpler quadratic regression outperformed boosting after adding the new temperature features.</p>
 <section id="forecasting-recessions" class="level2">
@@ -2736,18 +2752,9 @@ alternative hypothesis: two.sided</code></pre>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Part 4.3a</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">422</span>)</span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>rec_fc_3 <span class="ot">&lt;-</span> <span class="fu">rec_race</span>(<span class="dv">3</span>)</span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">422</span>)</span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>rec_fc_12 <span class="ot">&lt;-</span> <span class="fu">rec_race</span>(<span class="dv">12</span>)</span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(rec_fc_3, <span class="st">&quot;results/rec_fc_3.rds&quot;</span>)</span>
-<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(rec_fc_12, <span class="st">&quot;results/rec_fc_12.rds&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>rec_fc_3 <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">&quot;results/rec_fc_3.rds&quot;</span>)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>rec_fc_12 <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">&quot;results/rec_fc_12.rds&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-</section>
-<section id="a-2" class="level1">
-<h1>4.3a</h1>
-<p>At the 3-month horizon, the unemployment-change model performs best, with the lowest Brier score (0.0819) and highest AUC (0.884). At the 12-month horizon, the term-spread model performs best, with a Brier score of 0.0843 and an AUC of 0.815. Neither predictor beats the benchmark’s Brier score at both horizons. Unemployment changes better predict short-term recessions because they reflect current labor market conditions, while the term spread captures expectations about future economic activity, making it more useful for longer-term forecasts.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Part 4.3 b</span></span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>score <span class="ot">&lt;-</span> <span class="cf">function</span>(fc) {</span>
@@ -2780,7 +2787,15 @@ alternative hypothesis: two.sided</code></pre>
 5 logit_unemp 0.0938 0.600</code></pre>
 </div>
 </div>
-<p>#4.3b The random forest performs worse than the best logit model at both horizons. At 3 months, its Brier score is 0.0917 compared to 0.0819 for the unemployment logit. At 12 months, its Brier score is 0.0937 compared to 0.0843 for the term-spread logit. One explanation is that only 113 of the 883 months (12.8%) were recession months, giving the random forest relatively few recession observations to learn from. Its flexibility may lead to overfitting, while simpler logit models can perform better with limited recession data.</p>
+</section>
+</section>
+<section id="a-2" class="level1">
+<h1>4.3a</h1>
+<p>At the 3-month horizon, the unemployment-change model performs best, with the lowest Brier score (0.0819) and highest AUC (0.884). At the 12-month horizon, the term-spread model performs best, with a Brier score of 0.0843 and an AUC of 0.815. Neither the unemployment-change model nor the term-spread model individually beats the benchmark’s Brier score at both horizons. Unemployment changes better predict short-term recessions because they reflect current labor market conditions, while the term spread captures expectations about future economic activity, making it more useful for longer-term forecasts.</p>
+</section>
+<section id="b-3" class="level1">
+<h1>4.3b</h1>
+<p>The random forest performs worse than the best logit model at both horizons. At 3 months, its Brier score is 0.0917 compared to 0.0819 for the unemployment logit. At 12 months, its Brier score is 0.0937 compared to 0.0843 for the term-spread logit. One explanation is that only 113 of the 883 months (12.8%) were recession months, giving the random forest relatively few recession observations to learn from. Its flexibility may lead to overfitting, while simpler logit models can perform better with limited recession data.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Part 4.4a</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>rec_fc_3 <span class="sc">|&gt;</span></span>
@@ -2798,7 +2813,10 @@ alternative hypothesis: two.sided</code></pre>
 </div>
 </div>
 </div>
-<p>#4.4a The forecast probability generally rises once a recession is already underway rather than consistently providing an early warning. This limits its usefulness for policymakers trying to prevent recessions because policy responses may come too late to avoid an economic downturn.</p>
+</section>
+<section id="a-3" class="level1">
+<h1>4.4a</h1>
+<p>The forecast probability generally rises once a recession is already underway rather than consistently providing an early warning. This limits its usefulness for policymakers trying to prevent recessions because policy responses may come too late to avoid an economic downturn.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Part 4.4b</span></span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>roc_3 <span class="ot">&lt;-</span> <span class="fu">roc</span>(rec_fc_3<span class="sc">$</span>y, rec_fc_3<span class="sc">$</span>logit_unemp, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
@@ -2828,7 +2846,10 @@ alternative hypothesis: two.sided</code></pre>
 4 (0.4,1]       24       0.609          0.417  </code></pre>
 </div>
 </div>
-<p>#4.4b The model has good predictive discrimination, with an AUC of 0.884, but its probabilities are not perfectly calibrated. It overestimates recession probabilities in the 0–10%, 10–20%, and 40–100% groups, while underestimating them in the 20–40% group.</p>
+</section>
+<section id="b-4" class="level1">
+<h1>4.4b</h1>
+<p>The model has good predictive discrimination, with an AUC of 0.884, but its probabilities are not perfectly calibrated. It overestimates recession probabilities in the 0–10%, 10–20%, and 40–100% groups, while underestimating them in the 20–40% group.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Part 4.4c</span></span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>rec_fc_3 <span class="sc">|&gt;</span></span>
@@ -2843,7 +2864,10 @@ alternative hypothesis: two.sided</code></pre>
 1 0.491 0.0582</code></pre>
 </div>
 </div>
-<p>#4.4c The true positive rate of 49.1% means the manufacturer correctly identifies 49.1% of recession months using the 25% threshold. The false positive rate of 5.82% means it incorrectly predicts recession risk in 5.82% of non-recession months. If missing a recession is more costly than a false alarm, the manufacturer should lower the threshold to detect more recessions, even though this increases false alarms.</p>
+</section>
+<section id="c-1" class="level1">
+<h1>4.4c</h1>
+<p>The true positive rate of 49.1% means the model correctly identifies 49.1% of recession months using the 25% probability threshold. The false positive rate of 5.82% means the model incorrectly signals a recession in 5.82% of non-recession months. If missing a recession is more costly than a false alarm, the manufacturer should lower the probability threshold to detect more recessions, even though this increases false alarms.</p>
 <section id="reflection" class="level2">
 <h2 class="anchored" data-anchor-id="reflection">Reflection</h2>
 <p>While completing this problem set, I found that although machine learning models performed better in some forecasting problems, simpler models sometimes outperformed them. Lasso and boosting performed well, showing me the benefits of utalizing a more complex forecasting method for certain situations when the outcome is useful. However, simpler models were sometimes more effective, especially when additional relevant predictors were included. The recession forecasting results also showed that more complex models do not necessarily lead to better predictions. Overall, this problem set demonstrated that forecasting accuracy depends not only on model complexity, but also on the quality of the predictors and how well the model fits the problem being analyzed.</p>
